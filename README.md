@@ -1,5 +1,7 @@
 # Zezinho Preguiça em: Gazeteando pelo Bairro!
 
+**Versão 1.1** · 26/12/2026 · [o que mudou](#versões)
+
 Jogo para **Atari 2600**, em cartucho de 32 KB. É segunda-feira, 7 da manhã, 1985. Zezinho saiu de casa com três fichas no bolso e devia ir para a escola. Foi para o fliperama.
 
 ![Abertura](imagens/abertura.png)
@@ -43,6 +45,18 @@ Precisa de Linux, Python 3 com `Pillow` e do [dasm](https://github.com/dasm-asse
 DASM=/caminho/do/dasm ./gerar.sh       # só o cartucho
 DASM=/caminho/do/dasm ./gerar.sh web   # o cartucho e a página
 ```
+
+## Versões
+
+Para saber qual é a sua, olhe o rodapé da página do jogo. Se não houver número, é a 1.0.
+
+- **1.1** (26/12/2026): correções nos minijogos.
+  - Matamarciano: marcianos destruídos não voltam mais.
+  - Pingaiada: o Zezinho desce de balcão em balcão, e os fregueses começam no fundo.
+  - Ovo Caipira e Avenidoida: nada mais cai escondido atrás de outro objeto.
+  - Submalucos, Corrreeee! e Bispo da Batalha: tiros e batidas valem na figura inteira.
+  - Matamarciano e Submalucos: todas as fileiras de inimigos atiram.
+- **1.0** (26/12/2026): primeira versão.
 
 ## Situação
 
