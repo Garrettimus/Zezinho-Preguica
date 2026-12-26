@@ -52,6 +52,8 @@ Jogo completo, testado em emuladores. Ainda falta o teste em um Atari 2600 de ve
 
 Criação: **Garrettimus**. Programação, gráficos e música feitos com o Claude.
 
+Caça aos bugs: **Filipe Veiga**, que encontrou os erros dos minijogos.
+
 O jogo é uma homenagem a *Lazy Jones*, de David Whittaker (1984). O original serviu de estudo e de homenagem: o código, os desenhos e as músicas do Zezinho foram feitos do zero. A história completa está no [manual](MANUAL.md#créditos).
 
 ## Licença

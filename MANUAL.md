@@ -217,3 +217,5 @@ O jogo foi testado em emuladores. Até esta edição do manual, ainda não havia
 Este jogo é uma homenagem a *Lazy Jones*, criado por David Whittaker em 1984 e um dos jogos favoritos do Garrettimus. A inspiração vem principalmente da versão para MSX. Para a inspeção do código original, foi usada a versão do Commodore 64, que tem um processador da mesma família do Atari 2600: o 6502.
 
 O original serviu de estudo e de homenagem: o código, os desenhos e as músicas do Zezinho foram feitos do zero.
+
+**Caça aos bugs:** Filipe Veiga, que encontrou os erros dos minijogos.
