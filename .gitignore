@@ -1,0 +1,12 @@
+src/build/
+src/__pycache__/
+src/arte*.inc
+src/fonte.inc
+src/musica.inc
+src/textos*.inc
+src/dias.inc
+web/node_modules/
+web/package-lock.json
+web/jogo.bin
+web/out.js
+web/worker.out.txt

@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zezinho Preguiça em: Gazeteando pelo Bairro!</title>
+<style>
+:root{--noite:#160c33;--roxo:#5a1d7a;--laranja:#e98b3a;--creme:#fff1cf;--amarelo:#ffdf4d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--creme);font:16px/1.5 "Trebuchet MS",Verdana,sans-serif;background:linear-gradient(var(--noite),#3a1560 38%,var(--roxo) 58%,#b1455a 80%,var(--laranja));background-attachment:fixed;display:flex;flex-direction:column;align-items:center;padding:14px;gap:12px}
+h1{margin:0;font-size:clamp(20px,3.4vw,34px);line-height:1.1;text-align:center;letter-spacing:.04em;text-transform:uppercase;color:var(--amarelo)}
+h1 small{display:block;font-size:.5em;letter-spacing:.12em;color:#9fd4ff;margin-top:4px}
+.tv{background:linear-gradient(100deg,#6d4220,#8a5a2e 30%,#6a3f1d 70%,#573214);padding:18px 18px 14px;border-radius:22px;box-shadow:0 18px 40px #0008,inset 0 2px 0 #c08a52;width:min(960px,96vw,calc((100vh - 190px)*1.36))}
+.vidro{position:relative;aspect-ratio:4/3;background:#000;border-radius:26px/22px;overflow:hidden;box-shadow:0 0 0 8px #1b120b}
+canvas{width:100%;height:100%;display:block}
+#capa{position:absolute;inset:0;border:0;background:#0b0620;color:var(--amarelo);font:inherit;font-size:clamp(18px,3vw,28px);cursor:pointer}
+#capa span{display:block;font-size:.55em;color:#9fd4ff;margin-top:8px}
+.barra{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;align-items:center;margin-top:16px;font-size:14px}
+.barra button{font:inherit;color:#2a1405;background:var(--amarelo);border:0;border-radius:6px;padding:5px 12px;cursor:pointer}
+label{cursor:pointer}:focus-visible{outline:3px solid #9fd4ff;outline-offset:2px}
+.toque{display:none;width:100%;max-width:560px;justify-content:space-between;align-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
+@media (pointer:coarse){.toque{display:flex}}
+.dir{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,48px)}
+.dir button,.fogo{border:0;background:#2b1650;color:var(--creme);font-size:22px;border-radius:10px;touch-action:none}
+.fogo{width:96px;height:96px;border-radius:50%;background:#c9302c;font-size:15px}
+details{max-width:760px;width:100%;background:#160c33cc;border-radius:10px;padding:10px 16px}summary{cursor:pointer;color:var(--amarelo)}
+table{border-collapse:collapse;width:100%;font-size:15px}td{padding:5px 8px;border-top:1px solid #ffffff22;vertical-align:top}td:first-child{white-space:nowrap;color:#9fd4ff}
+</style></head><body>
+<h1>Zezinho Preguiça<small>em: Gazeteando pelo Bairro!</small></h1>
+<div class="tv"><div class="vidro"><canvas id="tela"></canvas><button id="capa">Ligar o Atari<span>clique aqui ou aperte Espaço</span></button></div>
+<div class="barra"><button id="reset">Recomeçar</button><button id="cheia">Tela cheia</button><label><input type="checkbox" id="tubo"> Imagem de TV de tubo</label><label><input type="checkbox" id="musica" checked> Música</label><label><input type="checkbox" id="som" checked> Som</label></div></div>
+<div class="toque"><div class="dir"><i></i><button data-k="u" aria-label="Cima">▲</button><i></i><button data-k="l" aria-label="Esquerda">◀</button><i></i><button data-k="r" aria-label="Direita">▶</button><i></i><button data-k="d" aria-label="Baixo">▼</button><i></i></div><button class="fogo" data-k="b">BOTÃO</button></div>
+<details><summary>Como jogar</summary>
+<table>
+<tr><td>Controles</td><td>Setas andam, Espaço é o botão, P pausa. A chave COLOR/BW do Atari (aqui, a caixa Música) desliga só a música: em COLOR toca, em B/W ficam só os efeitos.</td></tr>
+<tr><td>Na rua</td><td>Pare em frente ao prédio e aperte o botão para entrar. Para mudar de rua, segure para cima ou para baixo: o Zezinho vai sozinho até a travessa mais próxima. Ele para em cada rua: vire para a esquerda ou a direita, ou solte e aperte de novo para seguir em frente. As faixas de pedestre marcam as travessas. Saindo pela borda esquerda ou direita, você chega ao outro lado do bairro.</td></tr>
+<tr><td>Olhe a rua!</td><td>Na beirada você está seguro. Ao subir ou descer por uma travessa, espere carros e ônibus passarem: ser atropelado custa uma vida.</td></tr>
+<tr><td>Fuja!</td><td>O pai passa no carro vermelho e tira uma vida. O inspetor, de verde, leva você para a escola. Do outro lado do bairro, quem ronda é o Juizado, que chama o pai. Entre em qualquer porta para despistar.</td></tr>
+<tr><td>Cachorro</td><td>Na primeira segunda-feira ele é manso. Depois disso, morde: você perde 1 ficha ou, se não tiver nenhuma, uma vida. Fuja por uma porta ou travessa.</td></tr>
+<tr><td>A cada dia</td><td>Passam mais veículos, e mais depressa. Quem aguenta a semana inteira, de segunda a sexta, ganha uma surpresa, e a semana seguinte já começa bem mais difícil.</td></tr>
+<tr><td>Fichas</td><td>Só o fliperama cobra: 1 por partida (Cr$ 500 cada, preço de 1985). Sem ficha, o atendente põe você na rua. Vencer um minijogo dá 1. A escola dá merenda, e a vovó ajuda uma vez por dia.</td></tr>
+<tr><td>Fitas</td><td>No videoclube não precisa de ficha: o botão joga ali mesmo, e para cima leva a fita para jogar em casa, se você chegar lá sem ser pego. O amigo empresta uma por dia.</td></tr>
+<tr><td>O menino da praça</td><td>Em alguns dias, um menino de camisa rosa fica parado em frente à praça. Entre nela e ele empresta o <b>EBdT</b>, um minigame de bolso, sem gastar ficha. Atravesse 10 telas em 60 segundos: o botão pula, o jacaré fica no buraco e o escorpião anda pelo chão. O baú se pega no pulo e vale 100 pontos. Se aparecer O VELHO VEM!, aperte para baixo depressa e largue o jogo.</td></tr>
+<tr><td>Fim do dia</td><td>Volte para casa depois das 16h para dormir e ganhar o bônus. Às 20h o pai sai para buscar você.</td></tr>
+<tr><td>Segredo</td><td>Vença 6 minijogos diferentes e veja o que acontece…</td></tr>
+</table></details>
+<p style="font-size:13px;margin:0">Jogo: Garrettimus &amp; AI, 2026. Emulador: 6502.ts, © Christian Speckner e colaboradores, licença MIT.</p>
+<script>@JS@</script>
+<!--
+@LIC@
+-->
+</body></html>
