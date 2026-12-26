@@ -1178,7 +1178,11 @@ F_prox
  bcc F_novo
  lda #0
  sta dia
+ lda nivel        ; teto: a velocidade dos bichos so vai ate 15
+ cmp #7
+ bcs .teto
  inc nivel
+.teto
  lda #7
  jmp IrCena
 F_novo

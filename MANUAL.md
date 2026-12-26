@@ -188,7 +188,7 @@ O jogo é o arquivo [**Zezinho-Preguica.bin**](cartucho/Zezinho-Preguica.bin). E
 | Banco inicial | Qualquer um: o jogo parte de todos os 8 |
 | Vídeo | NTSC, 60 Hz, 262 linhas |
 | Controle | 1 joystick, na entrada da esquerda |
-| MD5 (versão de 26/12/2026) | 520063f197129674529029aa07cd671c |
+| MD5 (versão de 26/12/2026) | feaec1ed19d02d3a0cc607c8b8add6f6 |
 
 ### Em cartucho regravável
 

@@ -1,6 +1,6 @@
 ; ===================== BANCO 7: logica dos minijogos =====================
  BANCO 7
-XMIN=22
+XMIN=26
 XMAX=122
 ; por jogo:        0inv 1atr 2bal 3nav 4ovo 5lan 6sub 7cor 8cav
 G_Mov  .byte 1,   3,   1,   2,   1,   6,   1,   1,   3, 3 ; 1=horizontal 2=faixas 4=pula de 2 em 2
@@ -53,6 +53,12 @@ JogoI
 .f jsr Nasce
  jsr Rnd7          ; espalha na largura
  and #127
+ ldy mjogo
+ cpy #5
+ bne .e5
+ lsr               ; fregueses: so no fundo do balcao
+ lsr
+.e5
  clc
  adc #8
  sta bx,x
@@ -261,7 +267,7 @@ JogoL
  ldx tmp
  cpx #6
  bne .d1
- adc #1
+ adc #0           ; carry=1 do cpx: soma mais 1
 .d1 cmp G_Max,y
  beq .d2
  bcs .tiro
@@ -411,10 +417,7 @@ Desenha
  lsr
  eor #8
  ldy bt,x
- cpy #5
- bne .c4
- ora #0
-.c4 cpy #3
+ cpy #3
  beq .dob
  cpy #4
  beq .dob
@@ -594,8 +597,14 @@ Soltos
  clc
  adc #7
  cmp #14
- bcs .prox
+ bcc .bat
+ cmp #249         ; metade direita: so carros largos e o Bispo
+ bcc .prox
  lda bt,x
+ sbc #3
+ cmp #2
+ bcs .prox
+.bat lda bt,x
  cmp #15
  bne .mau
 ; pegou a pedra
@@ -634,6 +643,8 @@ Soltos
  lda bx
  clc
  adc #8
+ cmp #140         ; ja saindo da tela: nao atira
+ bcs .rts
  sta ox
  lda #14
  sta oy
@@ -645,7 +656,7 @@ Soltos
  lda rnd
  and #31
  bne .rts
- jsr Rnd7
+ lda frame
  and #3
  clc
  adc #4
@@ -706,7 +717,7 @@ Invasores
  dec bx+3
  dec bx+4
  lda bx+1
- cmp #21
+ cmp #25
  bcs .bomba
  lda #0
  sta mdir
@@ -716,7 +727,7 @@ Invasores
  lda rnd
  and #31
  bne .r
- jsr Rnd7
+ lda frame        ; rnd aqui e multiplo de 32: nao serve
  and #3
  tax
  inx
@@ -815,7 +826,9 @@ TiroHit
  lda bn,x
  eor tmp
  sta bn,x
- lda #0
+ bne .ch
+ sta bt,x         ; fileira vazia: nao desenha mais
+.ch lda #0
  sta son
  jmp Ponto
 .um
@@ -825,14 +838,11 @@ TiroHit
  bne .lg
  ldy #12
 .lg
- cpy #12
  sta tmp
  lda sx
- bcc .c8
- clc
+ cpy #12
  bne .c8
- sec
- sbc tmp
+ sbc tmp          ; carry=1 do cpy
  cmp #18
  bcs .r
  bcc .bum
@@ -876,20 +886,15 @@ Caindo
 .l
  lda bt,x
  bne .tem
-; nasce no alto quando a anterior ja desceu 48 linhas
- lda bv+1,x
- cpx #2
- bne .n1
- lda bv
-.n1 cmp #48
- bcs .nas
- ldy bt+1,x
- cpx #2
- bne .n2
- ldy bt
-.n2 cpy #0
- beq .nas
- jmp .prox
+; nasce no alto quando todos os outros ja desceram 48 linhas
+ ldy #2
+.n1 lda bt,y
+ beq .n2
+ lda bv,y
+ cmp #48
+ bcc .prox
+.n2 dey
+ bpl .n1
 .nas
  lda frame
  and #15
@@ -1000,11 +1005,7 @@ DesCai
 .x ldx tmp3
 .prox dex
  bpl .o
- lda mjogo
- cmp #4
- bne .p
-; galinha no poleiro (usa os desenhos de queda? faixa 0 fica livre)
-.p jmp DesP
+ jmp DesP
 ; ================= pontos, vidas, fim =================
 Ponto
  stx tmp2
