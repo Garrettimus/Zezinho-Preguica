@@ -7,16 +7,12 @@ G_Mov  .byte 1,   3,   1,   2,   1,   6,   1,   1,   3, 3 ; 1=horizontal 2=faixa
 G_Tiro .byte 1,   0,   1,   3,   0,   4,   2,   0,   0, 5 ; 1 cima 2 baixo 3 direita 4 esquerda
 G_My   .byte 7,   7,   7,   3,   7,   3,   1,   7,   7, 6 
 G_Mx   .byte 76,  76,  76,  30,  76,  118, 76,  76,  30, 76 
-G_Min  .byte 0,   0,   0,   0,   0,   1,   0,   0,   0, 0 ; faixa minima
-G_Max  .byte 0,   7,   0,   6,   0,   7,   0,   0,   7, 7 
-G_Meta .byte $24, $06, $20, $20, $15, $20, $15, $15, $08, $26 
-G_Lan  .byte 0, %01111110, %00111110, %01111111, 0, %10101010, %11111000, 0, %01111111, %11111110 ; faixas com inimigo solto
+G_Meta .byte $24, $06, $20, $20, $15, $20, $15, $15, $08, $24 
+G_Lan  .byte 0, %01111110, %00111110, %11111111, 0, %10101010, %11111000, 0, %01111111, %11111111 ; faixas com inimigo solto
 G_Dir  .byte 0,   2,   2,   1,   0,   0,   2,   0,   2, 2 ; 0 p/ direita 1 p/ esquerda 2 alterna
-G_Vel  .byte 0,   4,   3,   5,   0,   2,   2,   0,   3, 2 
+G_Vel  .byte 0,   4,   3,   4,   0,   2,   2,   0,   3, 2 
 G_Tp0  .byte 1,   3,   6,   9,   0,   11,  12,  0,   14, 1 
-G_Tp1  .byte 1,   4,   7,   10,  0,   11,  12,  0,   14, 2 
-G_Tp2  .byte 1,   5,   8,   9,   0,   11,  12,  0,   14, 1 
-G_Spr  .byte 1,   2,   3,   4,   5,   6,   7,   8,   9, 14 
+G_Tm   .byte 0,   3,   3,   1,   0,   0,   0,   0,   0,  1 ; variacoes do tipo (mascara)
 G_Pto  .byte $10, $50, $10, $20, $20, $20, $20, $20, $50, $50 
 SecG .byte 0,SEC_DISCO,SEC_SENT,SEC_BISPO,0,0,0,0,0,0,0,0,0,SEC_BUM
 Bit .byte 1,2,4,8,16,32,64,128
@@ -27,11 +23,10 @@ JogoI
  ldx #FIMRAM-mx-1
  lda #0
  ldy mjogo
- pha
 .z sta mx,x
  dex
  bpl .z
- pla
+ sta passo
  lda G_My,y
  sta my
  lda G_Mx,y
@@ -44,8 +39,6 @@ JogoI
  sta mvid
  lda #60
  sta minv
- lda #0
- sta passo
  cpy #0
  bne .n0
  jmp Onda
@@ -125,17 +118,20 @@ Nasce
  rts
 .s jsr Rnd7
  and #3
- beq .t0
- cmp #1
- beq .t1
- cmp #2
- bne .t0
- lda G_Tp2,y
- bne .t
-.t1 lda G_Tp1,y
- bne .t
-.t0 lda G_Tp0,y
+ cmp #3
+ bcc .t0
+ lda #0
+.t0 and G_Tm,y
+ clc
+ adc G_Tp0,y
 .t sta bt,x
+ cpy #9
+ bne .nb
+ txa
+ bne .nb
+ lda #3           ; na fila do alto, o Bispo
+ sta bt
+.nb
 ; velocidade
  lda rnd
  lsr
@@ -255,23 +251,17 @@ JogoL
  cpx #6
  bne .s1
  sbc #1
-.s1 cmp #8
- bcs .tiro
- cmp G_Min,y
- bcc .tiro
- sta my
- jmp .som
+ jmp .s1
 .des lda my
  clc
  adc #1
  ldx tmp
  cpx #6
- bne .d1
+ bne .s1
  adc #0           ; carry=1 do cpx: soma mais 1
-.d1 cmp G_Max,y
- beq .d2
+.s1 cmp #8
  bcs .tiro
-.d2 sta my
+ sta my
 .som lda #6
  jsr Efe7
 .tiro
@@ -295,9 +285,10 @@ JogoL
  sta sx
  lda #3
  jsr Efe7
- lda my
- sta sy           ; faixa do tiro; altura em ox? -> linha
- jsr LinhaY
+ ldx my
+ lda L18,x
+ clc
+ adc #6
  sta sy
  jmp .fimt
 .voa
@@ -369,16 +360,6 @@ JogoL
 ; ================= monta os arranjos do kernel =================
 Desenha
  lda mjogo
- cmp #9
- bne .ns
- ldy bt         ; o Bispo volta sempre para a fila do alto
- bne .ns
- lda #3
- sta bt
- sta bv
- lda #20
- sta bx
-.ns lda mjogo
  cmp #4
  beq .cd
  cmp #7
@@ -406,16 +387,14 @@ Desenha
  adc bx,x
  sta SCW+B_X,x
  lda C_Nus,y
- jmp .nu
+ bpl .nu
 .um lda bx,x
  sta SCW+B_X,x
- lda bv,x         ; vira o desenho conforme a direcao
- and #$80
- lsr
- lsr
- lsr
- lsr
- eor #8
+ lda #8           ; vira o desenho conforme a direcao
+ ldy bv,x
+ bpl .vd
+ lda #0
+.vd
  ldy bt,x
  cpy #3
  beq .dob
@@ -430,46 +409,34 @@ Desenha
 DesP
 ; jogador
  ldx #7
- lda #0
-.p sta SCW+B_P,x
+.p lda #0
+ sta SCW+B_P,x
+ lda #<TiroT
+ sta SCW+B_S,x
+ sta SCW+B_B,x
  dex
  bpl .p
- ldx mjogo
- lda G_Spr,x
- cpx #1
- bne .p1
- ldy joy          ; Zezinho atravessando mexe as pernas
- beq .p1
- lda frame
- and #8
- lsr
- lsr
- lsr
+ ldx mjogo        ; figura do jogador = jogo+1, com passos em alguns
+ txa
  clc
- adc #12
-.p1 cpx #9
- bne .p0
- ldy frame
- beq .p0
- lda frame
- and #8
- lsr
- lsr
- lsr
- clc
- adc #14
- bne .p2
-.p0 cpx #8
- bne .p2
+ adc #1
+ cpx #9
+ beq .nove
  ldy joy
  beq .p2
+ cpx #8
+ beq .an
+ cpx #1
+ bne .p2
+ lda #12
+ .byte $2C
+.nove lda #14
+.an sta tmp
  lda frame
  and #8
- lsr
- lsr
- lsr
- clc
- adc #9
+ cmp #8
+ lda tmp
+ adc #0
 .p2 asl
  asl
  asl
@@ -488,12 +455,6 @@ DesP
 .p4 tya
  sta SCW+B_P,x
 ; tiros
- ldx #7
- lda #<TiroT
-.t sta SCW+B_S,x
- sta SCW+B_B,x
- dex
- bpl .t
  lda son
  beq .nb
  lda sy
@@ -509,13 +470,6 @@ DesP
  adc #<TiroT+4
  sta SCW+B_B,x
 .rts rts
-; A=faixa -> A=linha do meio
-LinhaY
- tax
- lda L18,x
- clc
- adc #6
- rts
 L18 .byte 0,17,34,51,68,85,102,119
 ; A=linha 0..135 -> X=faixa, A=resto 0..16
 LinhaF
@@ -541,42 +495,72 @@ Soltos
  dec bn,x
  beq .ren
  jmp .prox
-.ren jsr Nasce
- jmp .prox
+.ren ldy mjogo
+ lda G_Lan,y
+ cmp #$FF
+ bne .nova
+ lda #0           ; Helicaos e Bispo: faixa limpa fica limpa
+ sta bt,x
+ beq .px
 .viv
+; disco voador: pula para a faixa vazia do lado do jogador
+ cmp #10
+ bne .and
+ txa
+ eor frame
+ and #31
+ bne .and
+ lda bx,x
+ cmp #90
+ bcc .and
+ txa
+ tay
+ cpx my
+ beq .and
+ dey
+ bcs .pl
+ iny
+ iny
+.pl lda bt,y
+ bne .and
+ lda bv,x
+ sta bv,y
+ lda bx,x
+ sta bx,y
+ lda bt,x
+ sta bt,y
+ lda #0
+ sta bt,x
+.px jmp .prox
+.nova jsr Nasce
+ jmp .prox
+.and
+ lda bv,x
+ beq .col
+ and #15
+ sta tmp
+ lda frame
+ and #3
+ clc
+ adc tmp
+ lsr
+ lsr
+ sta tmp
  lda bv,x
  bmi .esq
- beq .col
- sta tmp
- lda frame
- and #3
+ lda bx,x
  clc
  adc tmp
- lsr
- lsr
- clc
- adc bx,x
  cmp #147
  bcc .g
- jsr Nasce
- jmp .prox
-.esq and #15
- sta tmp
- lda frame
- and #3
- clc
- adc tmp
- lsr
- lsr
- sta tmp
- lda bx,x
+ bcs .nova
+.esq lda bx,x
  sec
  sbc tmp
  bcc .rn
  cmp #8
  bcs .g
-.rn jsr Nasce
- jmp .prox
+.rn jmp .nova
 .g sta bx,x
 ; lanchonete: fregues chegou no fim do balcao
  ldy mjogo
@@ -628,6 +612,24 @@ Soltos
  bmi .fim
  jmp .l
 .fim
+; Helicaos e Bispo: so vem outra onda quando todas as faixas esvaziam
+ ldy mjogo
+ lda G_Lan,y
+ cmp #$FF
+ bne .on2
+ ldx #7
+.on0 lda bt,x
+ bne .on2
+ dex
+ bpl .on0
+ ldx #7
+.on1 jsr Nasce
+ dex
+ bpl .on1
+ pla              ; quadro cheio: repete a imagem anterior
+ pla
+ rts
+.on2
 ; tiro dos inimigos: nave, submarino
  lda oon
  bne .rts
@@ -855,14 +857,12 @@ TiroHit
 .bum
  lda #0
  sta son
- lda bt,x
- pha
+ ldy bt,x
  lda #13
  sta bt,x
  lda #16
  sta bn,x
- pla
- cmp #8          ; pomba nao!
+ cpy #8          ; pomba nao!
  beq .pomba
  jmp Ponto
 .pomba jmp Machuca
@@ -882,6 +882,11 @@ Caindo
  cmp #7
  bne .v
  inc tmp
+ lda mx           ; saiu da pista?
+ sbc #36
+ cmp #81
+ bcc .v
+ jsr Machuca
 .v ldx #2
 .l
  lda bt,x
@@ -902,18 +907,17 @@ Caindo
  jsr Rnd7
  and #63
  clc
- adc #36
+ adc #44
  sta bx,x
  jsr Rnd7
  and #3
- beq .ruim
- lda #1
- bne .tp
-.ruim lda #2
-.tp ldy mjogo
- cpy #7
+ cmp #1
+ lda #2           ; 1 em 4 da 1, o resto da 2
+ sbc #0
+ ldy mjogo
+ cpy #4
  bne .tp1
- eor #3           ; na pista a maioria e carro
+ eor #3           ; nos ovos e o contrario: a maioria e boa
 .tp1 sta bt,x
  lda #2
  sta bv,x
@@ -935,12 +939,10 @@ Caindo
  adc #7
  cmp #15
  bcs .prox
- lda bt,x
- pha
+ ldy bt,x
  lda #0
  sta bt,x
- pla
- cmp #1
+ dey
  bne .mau
  jsr Ponto
  jmp .prox
@@ -1064,7 +1066,7 @@ Efe7
  rts
 E7D .byte 0,16,24,10,28,18,6,10,6,30
 ; ---- cena: figura, banco e cores do fundo -> zp (chamada ao entrar na cena)
-CenF .byte 0,1,2,5,3,1,4,3,0,5,2,5,4,6,5,2,7,8,9,10,3
+CenF .byte 0,1,2,5,3,1,4,3,0,5,2,5,4,6,5,2,7,8,9,10,3,8,2,1
 FigL .byte <Fig0,<Fig1,<Fig2,<Fig3,<Fig4,<FigV,<FigJ,<FigB,<FigS,<FigD,<FigG
 FigH .byte >Fig0,>Fig1,>Fig2,>Fig3,>Fig4,>FigV,>FigJ,>FigB,>FigS,>FigD,>FigG
 FigK .byte 4,4,4,4,4,5,5,5,5,7,5
@@ -1083,29 +1085,16 @@ FimFig7
  rts
 ; ---- texto p1p (deslocado p1p+1 letras) -> tx
 CopiaTx
- lda p1p+1
- sta tmp
  lda #0
  sta p2p+1
- lda p1p
+ lda p1p          ; x12 (o indice vai ate 84)
  asl
+ adc p1p
  asl
  rol p2p+1
- sta p2p         ; x4
- lda p2p+1
- sta p3p+1
- lda p2p
  asl
- rol p3p+1
- clc
- adc p2p
- sta p2p
- lda p3p+1
- adc p2p+1
- sta p2p+1
- lda p2p
- clc
- adc tmp
+ rol p2p+1
+ adc p1p+1
  bcc .a
  inc p2p+1
  clc

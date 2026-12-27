@@ -32,7 +32,7 @@ for _k in(4,5,8,9,11): E[_k]=(vira(E[_k][0]),vira(E[_k][1]),E[_k][2])
 KID='..xxxx.. .xxxxxx. .xxxxxx. .x.xx.x. ..xxxx.. .xxxxxx. x.xxxx.x x.xxxx.x ..xxxx.. ..x..x.. ..x..x.. .xx..xx.'
 KC=[0x44,0x46,0x20,0x3C,0x3E,0x1E,0x1C,0x1A,0x88,0x86,0x3C,0x0E]
 P={}
-P[0]=('........',[0x1E,0x0E,0x2E,0x1E,0x0E,0x9E,0x1E,0x0E,0x2E,0x1E,0x0E,0x9E,0x1E,0x0E,0x2E,0x1E])
+P[0]=('........',[0x0E,0x00]*8)   # cor do tiro: branco e preto, aparece em qualquer fundo
 P[1]=('...xx... ...xx... ..xxxx.. ..xxxx.. .xxxxxx. xxxxxxxx xxxxxxxx xx.xx.xx',[0x9E,0x9E,0x9C,0x0E,0x0C,0x0A,0x08,0x06])
 P[2]=(KID,KC)
 P[3]=('x..xx..x xxx..xxx ..xxxx.. .xxxxxx. .xxxxxx. .x.xx.x. ..xxxx.. .xxxxxx. ..xxxx.. ..xxxx.. ..xxxx.. ..x..x.. .xx..xx.',[0x24,0x24]+KC[:5]+KC[5:8]+[0x88,0x86,0x0E])
@@ -155,7 +155,7 @@ def gera():
     o+='LCD_TES=<TiroT+33\n'+byt(oito(TES)+oito(JAC)+[0]*7+oito(ESC)+[0]*7)+'LCD_JAC=<TiroT+48\nLCD_ESC=<TiroT+63\n'
     # cenarios por jogo
     BK=[[0,1,2,3,4,5,5,5],[12,14,14,14,14,14,14,12],[6,7,8,9,10,11,11,12],[2,3,5,13,13,13,13,13],[6,7,8,9,10,11,11,12],[15]*8,[0,1,2,3,4,5,6,7],[8]*8,[9,10,9,10,9,10,9,10],[12,11,11,11,11,11,11,11],[0]*8]
-    PF=[[0,0,0,0,0,0,2,1],[10,0,0,0,0,0,0,0],[0,0,0,0,0,0,2,0],[0,0,2,0,0,0,0,2],[9,0,0,0,0,0,2,0],[5]*8,[0,8,0,0,0,0,0,7],[4]*8,[6,0,0,0,0,0,0,7],[0,4,0,4,0,4,0,4],[6,0,0,0,0,0,0,10]]
+    PF=[[0,0,0,0,0,0,2,1],[10,0,0,0,0,0,0,0],[0,0,0,0,0,0,2,0],[0,0,2,0,0,0,0,2],[9,0,0,0,0,0,2,0],[5]*8,[0,8,0,0,0,0,0,7],[0]*8,[6,0,0,0,0,0,0,7],[0,4,0,4,0,4,0,4],[6,0,0,0,0,0,0,10]]
     o+='CenBk\n'+''.join(byt([x*16 for x in r]) for r in BK[:10])+' .byte <LcdBk,<LcdBk,<LcdBk,<LcdBk,<LcdBk,<LcdBk,<LcdBk+15,<LcdBk\n'+'CenPf\n'+''.join(byt([x*16 for x in r]) for r in PF)
     o+='LcdBk\n'+byt([0xEC]*15+[0xEC]*13+[0x00,0x00])
     return o

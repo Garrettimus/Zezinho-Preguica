@@ -1,6 +1,6 @@
 # Zezinho Preguiça em: Gazeteando pelo Bairro!
 
-**Versão 1.1** · 26/12/2026 · [o que mudou](#versões)
+**Versão 1.2** · 27/12/2026 · [o que mudou](#versões)
 
 Jogo para **Atari 2600**, em cartucho de 32 KB. É segunda-feira, 7 da manhã, 1985. Zezinho saiu de casa com três fichas no bolso e devia ir para a escola. Foi para o fliperama.
 
@@ -50,6 +50,12 @@ DASM=/caminho/do/dasm ./gerar.sh web   # o cartucho e a página
 
 Para saber qual é a sua, olhe o rodapé da página do jogo. Se não houver número, é a 1.0.
 
+- **1.2** (27/12/2026): o jogo ganhou um final.
+  - Quem vence o Bispo da Batalha depois da sexta-feira vê o final.
+  - Bispo da Batalha e Helicaos: faixa limpa fica vazia até a próxima leva. Ficar parado atirando não resolve mais.
+  - Helicaos: o disco voador muda de faixa atrás de você.
+  - Avenidoida: sair da pista custa uma vida, e sumiram os riscos que piscavam embaixo.
+  - O tiro agora aparece em qualquer fundo.
 - **1.1** (26/12/2026): correções nos minijogos.
   - Matamarciano: marcianos destruídos não voltam mais.
   - Pingaiada: o Zezinho desce de balcão em balcão, e os fregueses começam no fundo.
@@ -67,6 +73,8 @@ Jogo completo, testado em emuladores. Ainda falta o teste em um Atari 2600 de ve
 Criação: **Garrettimus**. Programação, gráficos e música feitos com o Claude.
 
 Caça aos bugs: **Filipe Veiga**, que encontrou os erros dos minijogos.
+
+Testes e sugestões: **Fernando "Bruce" Salvio**, que inspirou o final e as novas regras de Bispo da Batalha, Helicaos e Avenidoida.
 
 O jogo é uma homenagem a *Lazy Jones*, de David Whittaker (1984). O original serviu de estudo e de homenagem: o código, os desenhos e as músicas do Zezinho foram feitos do zero. A história completa está no [manual](MANUAL.md#créditos).
 

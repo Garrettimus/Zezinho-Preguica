@@ -169,7 +169,11 @@ JogoK
  bne .ca
  sta WSYNC
  lda #$C0
- sta PF1
+ ldx mjogo
+ cpx #7
+ bne .bp
+ lda #$C8         ; Avenidoida: beiras da pista
+.bp sta PF1
  lda #0
  sta PF2
  sta faixa
@@ -260,6 +264,7 @@ LacoB = .
  lda #0
  sta GRP0
  sta GRP1
+ sta GRP0         ; esvazia tambem a copia atrasada do GRP1
  sta ENAM0
  sta ENABL
  sta PF2

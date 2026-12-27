@@ -767,16 +767,16 @@ AcaoBairro
  lda fita
  beq .casa0
  lda #2          ; quarto com videogame
- jmp IrCena
+ bne .ic
 .casa0
  lda hora
  cmp #18
  bcs .dorme
  lda #3          ; mae manda para a escola
- jmp IrCena
+ bne .ic
 .dorme
  lda #4          ; dia cumprido
- jmp IrCena
+ bne .ic
 .vovo
  lda usou
  and #1
@@ -785,9 +785,9 @@ AcaoBairro
  inc moedas
  inc moedas
  lda #9
- jmp IrCena
+ bne .ic
 .ja lda #14
- jmp IrCena
+ bne .ic
 .amigo
  lda usou
  and #2
@@ -803,7 +803,7 @@ AcaoBairro
  lda FitaT,x
  sta fita
  lda #10
- jmp IrCena
+ bne .ic
 .loja
  lda usou
  and #4
@@ -812,14 +812,15 @@ AcaoBairro
  ora #4
  sta usou
  lda #15
- jmp IrCena
+ bne .ic
 FitaT .byte 1,2,3,2
 ; bit7 = sala; senao numero da cena
 PorT .byte 0,5,$80,$80,6,0,0,0,11,$80,12,0
 ; ---- cena A
 IrCena
- sta cena
  tax
+IrCenaX
+ stx cena
  lda #E_CENA
  sta estado
  lda #0
@@ -828,7 +829,7 @@ IrCena
  ldx cena
  lda CenaMus,x
  jmp Musica
-CenaMus .byte M_bronca,M_bronca,M_fita,M_bronca,M_fim,M_j6,M_j4,M_fim,M_bronca,M_manha,M_fita,M_bronca,M_j4,M_bronca,M_bronca,M_flip,M_bronca,M_j9,M_bronca,M_fita,M_fim
+CenaMus .byte M_bronca,M_bronca,M_fita,M_bronca,M_fim,M_j6,M_j4,M_fim,M_bronca,M_manha,M_fita,M_bronca,M_j4,M_bronca,M_bronca,M_flip,M_bronca,M_j9,M_bronca,M_fita,M_fim,M_fim,M_fita,M_bronca
 ; ================= quem passa em cada rua (X) =================
 RuaIA
  lda akind,x
@@ -1100,14 +1101,15 @@ AcaoCena
  lda FimC,x
  pha
  rts
-FimC .word F_pai-1,F_aula-1,F_tv-1,F_casa-1,F_dia-1,F_merenda-1,F_volta-1,F_sexta-1,F_fim-1,F_volta-1,F_volta-1,F_vizinha-1,F_volta-1,F_pai-1,F_volta-1,F_loja-1,F_pai-1,F_bispo-1,F_pai-1,F_lcd-1,F_prox-1
+FimC .word F_pai-1,F_aula-1,F_tv-1,F_casa-1,F_dia-1,F_merenda-1,F_volta-1,F_sexta-1,F_fim-1,F_volta-1,F_volta-1,F_vizinha-1,F_volta-1,F_pai-1,F_volta-1,F_loja-1,F_pai-1,F_bispo-1,F_pai-1,F_lcd-1,F_prox-1,F_mais-1,F_mais-1,F_novo-1
 F_tv
  lda fita
  clc
  adc #5
+ ldx #0
+ stx fita
+F_60 = .
  sta mjogo
- lda #0
- sta fita
  lda #$60
  jmp IrJogo
 F_lcd
@@ -1127,9 +1129,7 @@ F_sexta           ; sobreviveu a semana: o Bispo, e depois a segunda-feira
  jmp IrCena
 F_bispo
  lda #9
- sta mjogo
- lda #$60
- jmp IrJogo
+ bne F_60
 F_loja
  lda frame
  and #1
@@ -1187,6 +1187,10 @@ F_prox
  jmp IrCena
 F_novo
  jmp NovoDia
+F_mais            ; o final tem tres quadros
+ ldx cena
+ inx
+ jmp IrCenaX
 F_fim
  jmp IniTitulo
 F_pai
@@ -1231,6 +1235,9 @@ AcaoJogo
  inc vidas
 .v lda #$20
  jsr Pontos
+ lda #21          ; venceu depois da sexta: final
+ ldx hora
+ bmi .cf
 .fim lda hora
  bpl .vb
  jmp NovoDia
@@ -1242,6 +1249,7 @@ AcaoJogo
  lda #10
  sta acao
  jmp AcaoBairro
+.cf jmp IrCena
 .vc jmp IrBairro
 META_SEC=6
 ; ================= TEXTOS (um por quadro) =================

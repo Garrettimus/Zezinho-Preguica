@@ -112,7 +112,7 @@ Cada dia termina com a tela **FIM DO DIA** e o número dele, de 1 a 5.
 
 Cada minijogo gasta 1 hora do dia; o EBdT, meia hora.
 
-A cada dia passam mais veículos, e mais depressa. A semana vai de segunda a sexta. Quem chega ao fim dela ganha uma surpresa, e a segunda-feira seguinte já começa bem mais difícil.
+A cada dia passam mais veículos, e mais depressa. A semana vai de segunda a sexta. Quem chega ao fim dela ganha uma surpresa e, se vencer, vê o final do jogo. Depois disso, a segunda-feira seguinte já começa bem mais difícil.
 
 ## Os minijogos
 
@@ -134,7 +134,7 @@ Em todos você tem **60 segundos** e **3 vidas**, que não são as mesmas da rua
 
 | Jogo | Como se joga | Meta | Pontos por acerto |
 | --- | --- | --- | --- |
-| Helicaos | Suba, desça e atire para a frente. Não bata em ninguém | 20 inimigos | 20 |
+| Helicaos | Suba, desça e atire para a frente. Faixa limpa fica vazia até a próxima leva, e o disco voador muda de faixa atrás de você | 20 inimigos | 20 |
 | Ovo Caipira | Ande para os lados e apare os ovos brancos. O escuro está podre, e ovo no chão custa 1 vida | 15 ovos | 20 |
 | Pingaiada | Pule de balcão em balcão e sirva os fregueses com o botão. Nenhum pode chegar ao fim do balcão | 20 fregueses | 20 |
 
@@ -145,7 +145,7 @@ Em todos você tem **60 segundos** e **3 vidas**, que não são as mesmas da rua
 | Jogo | Como se joga | Meta | Pontos por acerto |
 | --- | --- | --- | --- |
 | Submalucos | Mova o barco e solte bombas nos submarinos. Eles atiram de volta | 15 submarinos | 20 |
-| Avenidoida | Mova o carro para os lados. Pegue as moedas e desvie dos carros vermelhos | 15 moedas | 20 |
+| Avenidoida | Mova o carro para os lados. Pegue as moedas e desvie dos carros vermelhos. Sair da pista custa 1 vida | 15 moedas | 20 |
 | Cavernoso | Ande em todas as direções e apanhe as pedras azuis. Fuja dos morcegos | 8 pedras | 50 |
 
 ## EBdT, o minigame do menino da praça
@@ -156,7 +156,7 @@ Em alguns dias, um menino de camisa rosa fica parado em frente à pracinha. Entr
 
 - **Meta:** atravessar 10 telas em 60 segundos, com 3 vidas. Cada tela vale 100 pontos. Quem perde uma vida volta ao começo da tela.
 - **Controle:** ande para os lados e pule com o botão.
-- **Jacaré:** mora no buraco. Pule por cima.
+- **Jacaré:** mora no buraco e morde quem pisa ali: custa 1 vida. Pule por cima.
 - **Escorpião:** anda pelo chão. Pule também.
 - **Baú:** pegue no pulo. Vale 100 pontos.
 
@@ -188,7 +188,7 @@ O jogo é o arquivo [**Zezinho-Preguica.bin**](cartucho/Zezinho-Preguica.bin). E
 | Banco inicial | Qualquer um: o jogo parte de todos os 8 |
 | Vídeo | NTSC, 60 Hz, 262 linhas |
 | Controle | 1 joystick, na entrada da esquerda |
-| MD5 (versão de 26/12/2026) | feaec1ed19d02d3a0cc607c8b8add6f6 |
+| MD5 (versão 1.2, de 27/12/2026) | 93fed9c8005a112f4e82af64e4a78a85 |
 
 ### Em cartucho regravável
 
@@ -219,3 +219,5 @@ Este jogo é uma homenagem a *Lazy Jones*, criado por David Whittaker em 1984 e 
 O original serviu de estudo e de homenagem: o código, os desenhos e as músicas do Zezinho foram feitos do zero.
 
 **Caça aos bugs:** Filipe Veiga, que encontrou os erros dos minijogos.
+
+**Testes e sugestões:** Fernando "Bruce" Salvio, que inspirou o final e as novas regras de Bispo da Batalha, Helicaos e Avenidoida.
